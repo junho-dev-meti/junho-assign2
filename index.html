@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio & Bio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header id="top">
+        <h1>Junho Park</h1>
+        <p class="subtitle">Computer Science Student | Aspiring Web Developer</p>
+        <p id="greeting"></p>
+        <p id="clock"></p>
+        
+        <!-- Navigation Bar -->
+         <nav>
+            <a href="#about">About Me</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#appointment">Appointment</a>
+            <a href="#contact">Contact</a>
+            <button id="theme-btn">Dark mode</button>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- About Me Section -->
+        <section id="about" class="card">
+            <h2>About Me</h2>
+            <div class="bio-content">
+                <img src="random-person.png" alt="Profile Picture of Junho Park" class="profile-img">
+                <p>
+                    Hello! Welcome to my personal website.<br>
+                    I am currently learning web development and building my foundational skills in web technologies.
+                </p>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/pWC0SkDkGPA" title="HUFS Official Promotional Video (English)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="card">
+            <h2>Skills & Interests</h2>
+            <input type="text" id="skill-filter" placeholder="Filter skills ...">
+            
+            <div class="skills-grid">
+                <div>
+                    <h3>Technical Skills</h3>
+                    <ul>
+                        <li>HTML5 Markup</li>
+                        <li>Basic Terminal & Git</li>
+                        <li>Problem Solving</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Learning Goals</h3>
+                    <ol>
+                        <li>Master HTML Structural Design</li>
+                        <li>Learn CSS Styling & Layouts</li>
+                        <li>Implement Interactive JavaScript</li>
+                    </ol>
+                </div>
+
+                <div>
+                    <h3>Key Terminology</h3>
+                    <dl>
+                        <dt>HTML</dt>
+                        <dd>HyperText Markup Language used to structure web pages.</dd>
+                        <dt>HTTP</dt>
+                        <dd>Hypertext Transfer Protocol used for transferring data across the web.</dd>
+                    </dl>
+                </div>
+            </div>
+            <p id="skill-empty" class="empty-message hidden"></p>
+        </section>
+
+        <!-- Education History Section -->
+        <section id="education" class="card">
+            <h2>Education History</h2>
+            
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Degree / Certificate</th>
+                        <th>Institution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2023 - Present</td>
+                        <td>B.S. Computer Science</td>
+                        <td>HUFS</td>
+                    </tr>
+                    <tr>
+                        <td>2020 - 2022</td>
+                        <td>High School Diploma</td>
+                        <td>Haedong High School</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="card">
+            <h2>Featured Projects</h2>
+            <p>
+                Check out my code repositories on 
+                <a href="https://github.com/junho-dev-meti" target="_blank" class="external-link">GitHub</a>.
+            </p>
+        </section>
+
+        <!-- Appointment Form Section -->
+        <section id="appointment" class="card">
+            <h2>Schedule a Meeting / Preferred Time</h2>
+            <p>Fill out the form below to request a 1-on-1 office hour session or consultation.</p>
+            
+            <form action="#" method="post" class="styled-form" novalidate>
+                <fieldset>
+                    <legend>Contact Information</legend>
+
+                    <label for="fullname">Full Name:</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Jane Doe" required>
+
+                    <label for="user-email">Email Address:</label>
+                    <input type="email" id="user-email" name="user-email" placeholder="jane@example.com" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Appointment Details</legend>
+
+                    <label for="meeting-date">Preferred Date:</label>
+                    <input type="date" id="meeting-date" name="meeting-date" required>
+
+                    <label for="meeting-time">Preferred Time:</label>
+                    <input type="time" id="meeting-time" name="meeting-time" required>
+
+                    <label for="topic">Meeting Topic / Reason:</label>
+                    <select id="topic" name="topic">
+                        <option value="general">General Inquiry</option>
+                        <option value="project">Project Collaboration</option>
+                        <option value="tutoring">Peer Tutoring</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <p class="form-subtitle">Preferred Communication Method:</p>
+                    <div class="radio-group">
+                        <input type="radio" id="method-online" name="comm-method" value="online" checked>
+                        <label for="method-online">Online (Zoom/Meet)</label>
+                        
+                        <input type="radio" id="method-inperson" name="comm-method" value="inperson">
+                        <label for="method-inperson">In-Person (Campus)</label>
+                    </div>
+
+                    <label for="notes">Additional Notes:</label>
+                    <textarea id="notes" name="notes" rows="4" maxlength="200" placeholder="..."></textarea>
+                    <p id="notes-count">0 / 200</p>
+                </fieldset>
+
+                <div class="form-buttons">
+                    <input type="submit" value="Submit Meeting Request" class="btn btn-primary">
+                    <input type="reset" value="Reset Form" class="btn btn-secondary">
+                </div>
+                <p id="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+        <h2>Contact Me</h2>
+        <p>Feel free to reach out to me through any of the channels below:</p>
+        
+        <ul class="contact-list">
+            <li><strong>Email:</strong> <a href="mailto:junho0629@hufs.ac.kr">junho0629@hufs.ac.kr</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+11234567890">+1 (123) 456-7890</a></li>
+        </ul>
+
+        <p><a href="#top" class="top-link">Back to Top ↑</a></p>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>
